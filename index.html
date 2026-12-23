@@ -454,13 +454,19 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .tline .fill{transform:scaleY(1)}
 }
 
-/* headshot: a large round photo beside the name and headline */
-.portrait{margin:0;flex:none;position:relative;border-radius:50%;overflow:hidden;aspect-ratio:1;background:#0a1d52;box-shadow:0 0 0 2px rgba(255,255,255,.92),0 0 0 7px rgba(0,12,40,.35),0 18px 40px -12px rgba(0,6,24,.9)}
-.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
-.namerow{display:flex;align-items:center;gap:clamp(24px,2.4vw,40px)}
-.namerow .portrait{width:clamp(150px,10.5vw,200px)}.namerow .portrait img{transform:scale(1.08);transform-origin:50% 22%}
+/* meet Dana: headshot left, short bio right, right under the hero */
+.meet{background:#fff}
+.meet .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,90px);align-items:center}
+.portrait{margin:0;position:relative;isolation:isolate;max-width:420px}
+.portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:4px}
+.portrait::after{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--cb-blue);border-radius:4px;z-index:-1}
+.meet .h2{text-wrap:balance}
+.meet .bio{margin-top:22px;color:var(--ink-2);font-weight:400;max-width:56ch}
+.meet .bio p+p{margin-top:16px}
+@media (max-width:760px){.meet .wrap{grid-template-columns:1fr;gap:52px}.portrait{max-width:320px;margin-right:22px}}
+
 @media (min-width:721px){.static-copy{max-width:min(1160px,78vw)}}
-@media (max-width:720px){.static-copy{padding-top:calc(var(--nav) + 4vh);padding-bottom:36px}.namerow{flex-direction:column;align-items:flex-start;gap:18px}.namerow .portrait{width:96px}}
+@media (max-width:720px){.static-copy{padding-top:calc(var(--nav) + 4vh);padding-bottom:36px}}
 
 /* hero layout: nothing sits on top of the open door */
 .stage{--panel:clamp(440px,38vw,640px)}
@@ -469,11 +475,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .stage{align-items:center}
   .scrim{background:linear-gradient(to right,var(--canvas) calc(var(--panel) - 16px),rgba(0,18,61,0) calc(var(--panel) + 160px))}
   .static-copy{width:var(--panel);max-width:none;flex:none;padding:calc(var(--nav) + 16px) 20px 28px clamp(52px,6vw,120px);text-shadow:none}
-  .namerow{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:16px;align-items:center}
-  .namerow>div{display:contents}
-  .namerow .portrait{width:84px}
   .namerow .kick{margin:0;font-size:11px;letter-spacing:.1em}
-  .namerow .hl{grid-column:1/-1;margin-top:16px;font-size:clamp(2.3rem,3.3vw,3.4rem)}
+  .namerow .hl{margin-top:16px;font-size:clamp(2.3rem,3.3vw,3.4rem)}
   .static-copy .sub{font-size:1.05rem;max-width:none}
   .paths{margin-top:18px;max-width:none}
   .paths-row{grid-template-columns:1fr;gap:10px}
@@ -486,11 +489,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   .poster{inset:auto;top:var(--nav);left:0;width:100%;aspect-ratio:16/5.94;background-position:100% 20%}
   .scrim{display:none}
   .static-copy{max-width:none;padding:calc(var(--nav) + 37.2vw + 22px) clamp(20px,6vw,64px) 36px;text-shadow:none}
-  .namerow{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
-  .namerow>div{display:contents}
-  .namerow .portrait{width:72px}
   .namerow .kick{margin:0;font-size:11px;letter-spacing:.1em}
-  .namerow .hl{grid-column:1/-1;margin-top:14px;font-size:clamp(2rem,5vw,3rem)}
+  .namerow .hl{margin-top:14px;font-size:clamp(2rem,5vw,3rem)}
   .paths-row{grid-template-columns:1fr}
 }
 @media (max-aspect-ratio:1599/1000) and (min-width:721px),(max-width:1099px) and (min-width:721px){
@@ -535,10 +535,10 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <div class="poster" id="poster" role="img" aria-label="A navy front door standing open at dusk, warm light spilling onto the steps"></div>
     <div class="scrim" aria-hidden="true"></div>
     <div class="static-copy">
-      <div class="namerow"><figure class="portrait"><img src="assets/dana-headshot.webp" width="952" height="1269" alt="Dana Coon, Sales Director at Coldwell Banker Realty North Hills"></figure><div>
+      <div class="namerow">
       <p class="kick"><span>Dana Coon, Sales Director</span><span class="dot"> &middot; </span><span>Coldwell Banker Realty North Hills</span></p>
       <h1 class="hl"><span class="ln">The door is open.</span> <span class="ln">You set the agenda.</span></h1>
-      </div></div>
+      </div>
       <p class="sub">Thirty minutes, in private. You pick the topics and I start there. No pressure.</p>
       <div class="paths" role="group" aria-labelledby="paths-q">
         <p class="paths-q" id="paths-q">Where are you right now?</p>
@@ -547,6 +547,22 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           <button class="path" type="button" data-path="A newer agent" aria-haspopup="dialog"><span class="pl">I'm newer to this</span><span class="ps">Build a first year that works.</span><span class="pa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
         </div>
         <p class="paths-alt"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Every meeting is confidential. Or text Dana:</span><a href="sms:+14123015393" data-sms>(412) 301-5393</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEET DANA ================= -->
+<section class="sec meet light" id="meet" aria-labelledby="mt-h">
+  <div class="wrap rv">
+    <figure class="portrait pt" style="--i:0"><img src="assets/dana-headshot.webp" width="952" height="1269" loading="lazy" alt="Dana Coon, Sales Director at Coldwell Banker Realty North Hills"></figure>
+    <div>
+      <p class="eyebrow pt" style="--i:1">Meet Dana</p>
+      <h2 class="h2 pt" id="mt-h" style="--i:2">Grow your business. Get your time back.</h2>
+      <div class="bio pt" style="--i:3">
+        <p>I'm Dana Coon, Sales Director at Coldwell Banker Realty North Hills. I use tech and AI to help agents work more efficiently.</p>
+        <p>What you do with the time you save is up to you. Put it into growing your business, or take it back for your personal life.</p>
+        <p>Away from the office, I'm a husband and a dad of three.</p>
       </div>
     </div>
   </div>
@@ -866,7 +882,7 @@ rvs.forEach(r=>io.observe(r));
 const vio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vis',e.isIntersecting)),{threshold:0.05});
 $$('.home,.hub,.talk,#phone').forEach(s=>vio.observe(s));
 const seen=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ track('section_view',{section:e.target.id}); seen.unobserve(e.target); } }),{threshold:0.35});
-$$('#home,#hub,#team,#voice,#talk').forEach(s=>seen.observe(s));
+$$('#meet,#home,#hub,#team,#voice,#talk').forEach(s=>seen.observe(s));
 
 /* Agent Hub preview: illustrated calendar and floor-time boards, then the tab controller */
 (function(){
