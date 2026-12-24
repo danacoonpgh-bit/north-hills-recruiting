@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dana Coon | Join Coldwell Banker Realty North Hills</title>
 <meta name="description" content="Experienced or newer, you are not a seat to fill. Book a private conversation with Dana Coon, Sales Director at Coldwell Banker Realty North Hills in Pittsburgh.">
-<meta name="theme-color" content="#00123d">
+<meta name="theme-color" content="#012169">
 <!-- og:url and og:image carry the live address, joincbnorthhills.com; update both if the address changes -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="The door is open. Join Coldwell Banker Realty North Hills">
@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --canvas:#00123d;--panel:#0a1d52;--panel-2:#071642;--cb-blue:#012169;
+  --canvas:#012169;--panel:#0a1d52;--panel-2:#071642;--cb-blue:#012169;
   --accent:#1f69ff;--accent-hover:#1550d4;--accent-muted:#6f9bff;
   --window:#b8cfea;
   --text-primary:#eef2fb;--text-secondary:#a9b8d9;
@@ -71,7 +71,7 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- nav (always on a dark band: the white monogram never sits on a light surface) ---------- */
 .nav{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(16px,3vw,44px) 0 clamp(52px,3.6vw,64px);background:rgba(0,18,61,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-dark)}
-.nav .logo{display:block;flex:none}
+.nav .logo{display:inline-flex;align-items:center;flex:none;min-height:44px}
 .nav .logo img{height:34px;width:auto}
 .nav ul{align-items:center;display:flex;gap:clamp(16px,2.2vw,34px);list-style:none;margin:0 auto 0 clamp(20px,4vw,64px);padding:0}
 .nav a.lnk{display:inline-flex;align-items:center;line-height:1.2;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--text-secondary);padding:8px 2px;transition:color .3s var(--ease-soft)}
@@ -82,8 +82,8 @@ h1,h2,h3,p{margin:0}
 .navig a{display:grid;place-items:center;width:40px;height:40px;color:var(--text-secondary);border-radius:50%;transition:color .3s var(--ease-soft),background .3s var(--ease-soft)}
 .navig a:hover{color:var(--text-primary);background:rgba(255,255,255,.09)}
 .navig svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.btn{display:inline-block;font-family:var(--font);font-weight:500;font-size:16px;letter-spacing:.02em;text-decoration:none;color:#fff;background:var(--accent);border:0;border-radius:3px;padding:13px 24px;cursor:pointer;position:relative;transition:background .3s var(--ease-soft),transform .3s var(--ease)}
-.btn:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.btn{display:inline-block;font-family:var(--font);font-weight:500;font-size:16px;letter-spacing:.02em;text-decoration:none;color:#fff;background:var(--cb-blue);border:0;border-radius:3px;padding:13px 24px;cursor:pointer;position:relative;transition:background .3s var(--ease-soft),transform .3s var(--ease)}
+.btn:hover{background:#001a4f;transform:translateY(-1px)}
 .btn:active{transform:none}
 .btn.sm{padding:10px 18px;font-size:15px}
 .btn.ghost{background:transparent;border:1px solid var(--accent-muted);color:var(--text-primary)}
@@ -93,21 +93,18 @@ h1,h2,h3,p{margin:0}
 @media (max-width:1140px){.nav ul{display:none}.nav{padding-left:16px}}
 @media (max-width:460px){.navig{display:none}}
 @media (max-width:520px){.btn .long{display:none}.btn .short{display:inline}.nav .logo img{height:28px}}
-/* phones: both Instagram accounts in a slim bar above the nav */
-.igbar{display:none}
+/* phones: compact jump bar above the nav (replaces Instagram bar) */
+.mjump{display:none}
 @media (max-width:720px){
-  :root{--nav:110px}
-  .nav{top:46px;height:64px}
+  :root{--nav:104px}
+  .nav{top:40px;height:64px}
   .navig{display:none}
-  .igbar{display:flex;position:fixed;top:0;left:0;right:0;height:46px;z-index:51;background:#000c2c;border-bottom:1px solid var(--line-dark)}
-  .igbar a{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;color:var(--text-primary)}
-  .igbar a+a{border-left:1px solid var(--line-dark)}
-  .igbar a:active{background:rgba(255,255,255,.07)}
-  .igbar svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;color:var(--accent-muted)}
-  .igbar b{display:block;font-weight:500;font-size:14px;line-height:1.15;white-space:nowrap}
-  .igbar small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary);line-height:1.35}
+  .mjump{display:flex;position:fixed;top:0;left:0;right:0;height:40px;z-index:51;background:#000c2c;border-bottom:1px solid var(--line-dark);padding:0 8px;gap:4px;justify-content:center;align-items:stretch}
+  .mjump a{flex:1;max-width:11rem;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--text-secondary);padding:0 6px;line-height:1.2;text-align:center}
+  .mjump a:hover,.mjump a:focus-visible{color:var(--text-primary)}
+  .mjump a[href="#voice"]{text-transform:none;letter-spacing:.04em;font-family:var(--font);font-size:11px;font-weight:500}
 }
-@media (pointer:coarse){.btn,.nav a.lnk{min-height:44px;display:inline-flex;align-items:center;justify-content:center}.hold{min-height:44px}}
+@media (pointer:coarse){.btn,.nav a.lnk,.nav .logo,.mjump a,.paths-alt a,.hero-phones a,.office .telpair a,.footer-phones a,footer .follow a,.ytlink,.reel figcaption a,.team .reel figcaption a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}.hold{min-height:44px}.office .telpair{flex-wrap:wrap}}
 
 /* ---------- hero: the owner's photo with the words over it, on every screen ---------- */
 .hero{position:relative}
@@ -132,18 +129,20 @@ h1,h2,h3,p{margin:0}
 .path:active{transform:none}
 .path .pl{grid-column:1;font-weight:500;font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.2}
 .path .ps{grid-column:1;font-weight:400;font-size:.98rem;line-height:1.4;color:var(--text-secondary)}
-.path .pa{grid-column:2;grid-row:1/3;align-self:center;width:38px;height:38px;border-radius:50%;background:var(--accent);display:grid;place-items:center;transition:transform .35s var(--ease),background .3s}
+.path .pa{grid-column:2;grid-row:1/3;align-self:center;width:38px;height:38px;border-radius:50%;background:var(--cb-blue);display:grid;place-items:center;transition:transform .35s var(--ease),background .3s}
 .path .pa svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.path:hover .pa,.path:focus-visible .pa{transform:translateX(4px);background:var(--accent-hover)}
+.path:hover .pa,.path:focus-visible .pa{transform:translateX(4px);background:#001a4f}
 .paths-alt{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:400;font-size:1rem;color:var(--text-primary)}
 .paths-alt .lock{width:17px;height:17px;color:var(--window)}
-.paths-alt a{font-weight:500;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px;white-space:nowrap}
+.paths-alt a,.hero-phones a{font-weight:500;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px;white-space:nowrap}
+.hero-phones{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.hero-phones a{font-size:15.2px;line-height:1.3}
 .paths-alt a:hover{color:#fff;border-bottom-color:#fff}
 @media (max-width:720px){.paths{margin-top:22px}.paths-row{grid-template-columns:1fr}.path{padding:16px 16px 16px 20px;min-height:72px}}
 .static-copy .btn{text-shadow:none}
 @media (min-width:721px){
   .static-copy{padding-top:calc(var(--nav) + 12vh);padding-left:clamp(52px,6vw,120px);padding-bottom:clamp(40px,7vh,80px);max-width:min(880px,62vw)}
-  .hl{font-size:clamp(2.6rem,4.6vw,4.7rem)}
+  .hl{font-size:clamp(3.5rem,5.2vw,4rem)}
   .static-copy .sub{font-size:clamp(1.1rem,1.35vw,1.4rem);max-width:38ch}
   .static-copy .btn{padding:16px 30px;font-size:17px}
 }
@@ -154,7 +153,8 @@ h1,h2,h3,p{margin:0}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-muted);display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .eyebrow::before{content:"";width:26px;height:2px;background:var(--window);flex:none}
 .light .eyebrow{color:#2b4fb0}
-.h2{font-weight:500;font-size:clamp(2rem,4vw,3.6rem);line-height:1.06;letter-spacing:-.012em}
+.h2{font-weight:500;font-size:clamp(2rem,3.2vw,3rem);line-height:1.06;letter-spacing:-.012em}
+@media (min-width:721px){.h2{font-size:clamp(2.75rem,3.2vw,3rem)}}
 .rv .pt{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*110ms)}
 .rv.in .pt{opacity:1;transform:none}
 .rv.done .pt{transition-delay:0s!important}
@@ -174,7 +174,7 @@ section{scroll-margin-top:var(--nav)}
 .split:hover .door:not(:hover):not(.sel),.split.has-sel .door:not(.sel){opacity:.5}
 .door .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-secondary);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .door .pick{width:22px;height:22px;border-radius:50%;border:2px solid var(--accent-muted);position:relative;flex:none;transition:background .3s,border-color .3s}
-.door.sel .pick{background:var(--accent);border-color:#fff}
+.door.sel .pick{background:var(--cb-blue);border-color:#fff}
 .door.sel .pick::after{content:"";position:absolute;left:5px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
 .door .dh{font-weight:500;font-size:clamp(1.55rem,2.5vw,2.4rem);line-height:1.14;margin:18px 0 18px;max-width:20ch}
 .door p.b{color:var(--text-secondary);font-weight:400;max-width:42ch}
@@ -204,8 +204,8 @@ section{scroll-margin-top:var(--nav)}
 .vframe iframe,.vframe img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .vplay{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
 .vplay:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-.vplay .pbtn{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 10px rgba(31,105,255,.28);transition:transform .35s var(--ease),background .3s;z-index:2}
-.vplay:hover .pbtn{transform:scale(1.08);background:var(--accent-hover)}
+.vplay .pbtn{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--cb-blue);box-shadow:0 0 0 10px rgba(1,33,105,.35);transition:transform .35s var(--ease),background .3s;z-index:2}
+.vplay:hover .pbtn{transform:scale(1.08);background:#001a4f}
 .vplay .pbtn::after{content:"";position:absolute;left:29px;top:22px;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
 .vplay::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,10,32,.5),rgba(0,10,32,0) 55%);z-index:1}
 .phoneL.vis .pbtn{animation:ppulse 3.2s ease-in-out infinite}
@@ -257,12 +257,12 @@ section{scroll-margin-top:var(--nav)}
 @keyframes panelin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .pcap{margin-top:16px;color:#26335a;font-weight:400;font-size:1rem;line-height:1.5}
 .pcap b{font-weight:500;color:#012169}
-.ill{padding:0 22px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6a7694}
+.ill{padding:0 22px 16px;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:#44506f}
 .mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;color:#44506f;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .pill{display:inline-block;padding:4px 10px;border-radius:99px;background:#e3e9f2;color:#44506f;font-size:11px;letter-spacing:.08em}
 .pill.on{background:#012169;color:#fff}
 .mcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.mcal .dow{font-family:var(--mono);font-size:10px;color:#6a7694;text-align:center;padding-bottom:2px}
+.mcal .dow{font-family:var(--mono);font-size:12px;font-weight:400;color:#44506f;text-align:center;padding-bottom:2px}
 .mcal .d{background:#fff;border:1px solid #d9e0ec;border-radius:3px;min-height:56px;padding:4px 5px;font-size:10px;color:#6a7694;overflow:hidden}
 .mcal .ch{display:block;height:8px;border-radius:2px;margin-top:5px}
 .ch.t{background:#7da4d6}.ch.m{background:#58718d}.ch.w{background:#1f69ff}
@@ -282,12 +282,12 @@ section{scroll-margin-top:var(--nav)}
 .ln2 i{display:block;height:7px;border-radius:3px;background:#d3dcea}
 .ln2 i:first-child{width:46%;background:#a9bbd6}
 .ln2 i:last-child{width:72%}
-.st{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#0b5f33;background:#dff3e8;border-radius:99px;padding:4px 9px;flex:none}
+.st{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#012169;background:#dce4f5;border-radius:99px;padding:4px 9px;flex:none}
 .mtwo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mcard{background:#fff;border:1px solid #d9e0ec;border-radius:4px;padding:14px}
 .mcard h4{margin:0 0 10px;font-weight:500;font-size:13px;color:#012169;display:flex;justify-content:space-between;align-items:center}
-.mcard .btn2{margin-top:12px;display:inline-block;background:#1f69ff;color:#fff;font-weight:500;font-size:12px;padding:6px 12px;border-radius:3px}
-.mcard .btn2.done{background:#dff3e8;color:#0b5f33}
+.mcard .btn2{margin-top:12px;display:inline-block;background:var(--cb-blue);color:#fff;font-weight:500;font-size:12px;padding:6px 12px;border-radius:3px}
+.mcard .btn2.done{background:#dce4f5;color:#012169}
 .mtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .mtile{background:#fff;border:1px solid #d9e0ec;border-radius:4px;padding:12px;display:grid;gap:8px;justify-items:start}
 .mtile .tc{width:26px;height:26px;border-radius:5px;background:#dae1e8;display:grid;place-items:center;color:#1f69ff}
@@ -345,8 +345,10 @@ section{scroll-margin-top:var(--nav)}
 .talk .lead{margin:18px 0 26px;color:var(--ink-2);font-weight:400;max-width:34ch;font-size:1.15rem}
 .office{margin-top:34px;padding-top:26px;border-top:1px solid var(--line);color:var(--ink-2);font-weight:400;font-size:1rem;line-height:1.6}
 .office b{display:block;color:var(--ink);font-weight:500}
-.office a.tel{display:inline-block;margin-top:10px;font-weight:500;font-size:1.5rem;color:var(--cb-blue);text-decoration:none;letter-spacing:.01em}
-.office a.tel:hover{text-decoration:underline}
+.office .telpair{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.office .telpair a.tel{display:inline-block;font-weight:500;font-size:1.5rem;color:var(--cb-blue);text-decoration:none;letter-spacing:.01em}
+.office .telpair a.tel:hover{text-decoration:underline}
+footer .footer-phones{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .social{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
 .social .slbl{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:14px}
 .ig{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin-top:10px;max-width:380px;transition:border-color .3s,box-shadow .4s,background .3s}
@@ -375,7 +377,7 @@ section{scroll-margin-top:var(--nav)}
 .talk.vis .card .btn::after{content:"";position:absolute;inset:-5px;border-radius:7px;border:2px solid var(--accent);opacity:0;animation:halo 5s ease-in-out infinite;pointer-events:none}
 @keyframes halo{0%,100%{opacity:0;transform:scale(1)}50%{opacity:.5;transform:scale(1.02)}}
 .formmsg{margin-top:16px;font-weight:400;font-size:1rem;color:var(--ink-2);min-height:1.4em}
-.formmsg.ok{color:#0b5f33;font-weight:500}
+.formmsg.ok{color:#012169;font-weight:500}
 .formmsg.err{color:#a3261f;font-weight:500}
 .card.sent #talkform{display:none}
 .askcard{align-self:center}
@@ -436,7 +438,7 @@ footer .follow a{color:var(--cb-blue);text-decoration:none;border-bottom:2px sol
 footer .follow a:hover{border-bottom-color:var(--accent)}
 footer .who2{margin-top:26px;font-weight:400;color:var(--ink-2)}
 footer .who2 b{color:var(--ink);font-weight:500}
-footer .legal{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.6;color:#4b5775;font-weight:400;max-width:96ch}
+footer .legal{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.6;color:#4b5775;font-weight:400;max-width:65ch}
 footer .legal p+p{margin-top:10px}
 
 /* ---------- pause everything on hidden tabs ---------- */
@@ -507,12 +509,13 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 
 <div class="tline" aria-hidden="true" id="tline"><div class="track"></div><div class="fill"></div><span class="dot" style="top:4%"></span><span class="dot" style="top:18%"></span><span class="dot" style="top:32%"></span><span class="dot" style="top:46%"></span><span class="dot" style="top:60%"></span><span class="dot" style="top:74%"></span><span class="dot" style="top:90%"></span></div>
 
-<div class="igbar">
-  <a href="https://www.instagram.com/dana_coon/" target="_blank" rel="noopener" aria-label="Dana on Instagram: @dana_coon (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg><span><b>@dana_coon</b><small>Dana</small></span></a>
-  <a href="https://www.instagram.com/cb.northhills/" target="_blank" rel="noopener" aria-label="Our office on Instagram: @cb.northhills (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg><span><b>@cb.northhills</b><small>Our office</small></span></a>
-</div>
+<nav class="mjump" aria-label="Jump to section">
+  <a href="#voice">Agent Stories</a>
+  <a href="#home">HOME</a>
+  <a href="#hub">Agent Hub</a>
+</nav>
 <nav class="nav" aria-label="Primary">
-  <a class="logo" href="#top" aria-label="Coldwell Banker, back to top"><img src="assets/logo-cb-white.png" alt="Coldwell Banker" width="143" height="34"></a>
+  <a class="logo" href="#top" aria-label="Coldwell Banker Realty, back to top"><img src="assets/logo-cbr-dba-white.png" alt="Coldwell Banker Realty" width="368" height="34"></a>
   <ul>
     <li><a class="lnk" href="#voice">Agent stories</a></li>
     <li><a class="lnk" href="#home">HOME</a></li>
@@ -546,7 +549,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           <button class="path" type="button" data-path="An experienced agent" aria-haspopup="dialog"><span class="pl">I'm already producing</span><span class="ps">Move the business without losing a year.</span><span class="pa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
           <button class="path" type="button" data-path="A newer agent" aria-haspopup="dialog"><span class="pl">I'm newer to this</span><span class="ps">Build a first year that works.</span><span class="pa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
         </div>
-        <p class="paths-alt"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Every meeting is confidential. Or text Dana:</span><a href="sms:+14123015393" data-sms>(412) 301-5393</a></p>
+        <p class="paths-alt"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Every meeting is confidential. Or text Dana:</span><span class="hero-phones"><a href="sms:+14123015393" data-sms>(412) 301-5393</a><a href="tel:+14123661600">Office: (412) 366-1600</a></span></p>
       </div>
     </div>
   </div>
@@ -651,7 +654,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <div class="phoneL" id="phone">
         <div class="screenL">
           <div class="vframe" id="vframe">
-            <button class="vplay" type="button" aria-label="Play the video Introducing Home Platform"><img src="https://i.ytimg.com/vi/bU2aViKCkqI/maxresdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="pbtn"></span></button>
+            <button class="vplay" type="button" aria-label="Play the video Introducing Home Platform"><img src="https://i.ytimg.com/vi/bU2aViKCkqI/maxresdefault.jpg" alt="Still frame from the Introducing Home Platform video: Coldwell Banker Realty agent workspace on screen" loading="lazy" referrerpolicy="no-referrer"><span class="pbtn"></span></button>
           </div>
         </div>
       </div>
@@ -784,8 +787,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <p class="lead pt" style="--i:2">Thirty minutes, private, no pressure. Leave your name and number and I'll call you.</p>
         <div class="office pt" style="--i:3">
           <b>Dana Coon, Sales Director</b>Coldwell Banker Realty, North Hills<br>
-          9600 Perry Hwy Ste 100, Pittsburgh, PA 15237<br><span style="display:block;margin-top:10px;color:var(--ink)">Call or text Dana</span>
-          <a class="tel" href="tel:+14123015393">(412) 301-5393</a>
+          9600 Perry Hwy Ste 100, Pittsburgh, PA 15237<br>          <span style="display:block;margin-top:10px;color:var(--ink)">Call or text Dana</span>
+          <div class="telpair"><a class="tel" href="tel:+14123015393">(412) 301-5393</a><a class="tel" href="tel:+14123661600">Office: (412) 366-1600</a></div>
         </div>
         <div class="social pt" style="--i:4">
           <p class="slbl">Follow along</p>
@@ -841,7 +844,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   <div class="wrap">
     <div class="top">
       <a class="dba" href="#top" aria-label="Coldwell Banker Realty, back to top"><img src="assets/logo-cbr-dba-blue-clear.png" alt="Coldwell Banker Realty" width="380" height="35" loading="lazy"></a>
-      <a class="ph" href="tel:+14123015393">(412) 301-5393</a>
+      <div class="footer-phones"><a class="ph" href="tel:+14123015393">(412) 301-5393</a><a class="ph" href="tel:+14123661600">Office: (412) 366-1600</a></div>
     </div>
     <p class="who2"><b>Dana Coon, Sales Director</b><br>9600 Perry Hwy Ste 100, Pittsburgh, PA 15237</p>
     <p class="follow"><a href="https://www.instagram.com/dana_coon/" target="_blank" rel="noopener">Instagram: @dana_coon</a><a href="https://www.instagram.com/cb.northhills/" target="_blank" rel="noopener">Instagram: @cb.northhills</a></p>
@@ -875,7 +878,7 @@ requestAnimationFrame(()=>document.body.classList.add('ready'));
 const rvs=$$('.rv');
 const io=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){ e.target.classList.add('in'); setTimeout(()=>e.target.classList.add('done'),2400); io.unobserve(e.target); }
-}),{threshold:0.14,rootMargin:'0px 0px -6% 0px'});
+}),{threshold:0.14,rootMargin:'0px 0px 250px 0px'});
 rvs.forEach(r=>io.observe(r));
 
 /* sections toggle .vis so their whisper loops run only on screen */
